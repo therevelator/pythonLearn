@@ -9,14 +9,14 @@ const resources = {
         footer: 'Learning is fun! One small step every day makes you a coding superstar ⭐',
       },
       home: {
-        welcome: 'Hey there, future coder! 👋',
+        welcome: 'Hey there! 👋',
         subtitle:
           "Let's learn Python together! Each day has a fun lesson and a mini challenge. Just a few minutes is all you need — you've got this! 💪",
         progress: '🏆 Progress: {{count}} / 30 days completed',
         tip: '💡 Remember: Making mistakes is how we learn! Try your best, and use hints when you need them.',
         continue: "Let's Go! 🚀",
         continueDay: 'Continue Day {{day}} →',
-        allDone: '🎉 WOW! You completed all 30 days! You\'re amazing!',
+        allDone: '🎉 WOW! You completed all 30 days!',
         streak: '🔥 {{count}} day streak!',
         streak_other: '🔥 {{count}} days streak!',
         todaysGoal: "🎯 Today's mission: complete 1 lesson",
@@ -67,14 +67,14 @@ const resources = {
         footer: '',
       },
       home: {
-        welcome: 'Salut, viitor programator! 👋',
+        welcome: 'Salut! 👋',
         subtitle:
           'Hai să învățăm Python împreună! În fiecare zi ai o lecție distractivă și o mini provocare. Ai nevoie doar de câteva minute — poți să o faci! 💪',
         progress: '🏆 Progres: {{count}} / 30 de zile completate',
         tip: '💡 Ține minte: Greșelile ne ajută să învățăm! Încearcă, și folosește indiciile când ai nevoie.',
         continue: 'Hai să începem! 🚀',
         continueDay: 'Continuă Ziua {{day}} →',
-        allDone: '🎉 WOW! Ai completat toate cele 30 de zile! Ești minunat(ă)!',
+        allDone: '🎉 WOW! Ai completat toate cele 30 de zile!',
         streak: '🔥 {{count}} zi consecutivă!',
         streak_other: '🔥 {{count}} zile consecutive!',
         todaysGoal: '🎯 Misiunea de azi: completează 1 lecție',

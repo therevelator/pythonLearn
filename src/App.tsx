@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Editor from '@monaco-editor/react'
-import { curriculumDays, type CurriculumDay } from './curriculum'
+import { curriculumDays, type CurriculumDay } from './curriculum.ts'
 import { curriculumExtrasByDay } from './curriculumExtras'
 import confetti from 'canvas-confetti'
 
