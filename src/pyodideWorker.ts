@@ -53,10 +53,11 @@ async function runAll(userCode: string, lang: 'en' | 'ro', tests: Array<{ name: 
   const py = `
 import sys, io, traceback, json
 
+is_ro = ${JSON.stringify(lang)} == 'ro'
+
 def friendly_error(e):
     name = e.__class__.__name__
     msg = str(e)
-    is_ro = ${JSON.stringify(lang)} == 'ro'
     if name == 'AssertionError':
         if msg:
             return (f"Încă nu — {msg}" if is_ro else f"Not yet — {msg}")
@@ -96,7 +97,8 @@ try:
             results.append({'name': name, 'passed': False, 'error': friendly_error(e)})
 except Exception as e:
     err = friendly_error(e)
-    results = [{'name': t.get('name', 'test'), 'passed': False, 'error': f"Your code had a problem before tests ran. {err}"} for t in tests]
+    prefix = ("Codul tău a avut o problemă înainte să rulăm testele. " if is_ro else "Your code had a problem before tests ran. ")
+    results = [{'name': t.get('name', 'test'), 'passed': False, 'error': f"{prefix}{err}"} for t in tests]
 finally:
     sys.stdout, sys.stderr = old_stdout, old_stderr
 
@@ -127,7 +129,7 @@ self.addEventListener('message', async (event: MessageEvent<WorkerRequest>) => {
       return
     }
 
-    const { stdout, stderr, tests } = await runAll(msg.userCode, msg.tests)
+    const { stdout, stderr, tests } = await runAll(msg.userCode, msg.lang, msg.tests)
     const res: WorkerRunResponse = { type: 'result', stdout, stderr, tests }
     ;(self as unknown as Worker).postMessage(res)
   } catch (e) {
